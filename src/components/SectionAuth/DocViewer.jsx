@@ -1,0 +1,63 @@
+import React from "react";
+import {
+  DocumentEditorContainerComponent,
+  Inject,
+  Toolbar,
+} from "@syncfusion/ej2-react-documenteditor";
+
+const SERVICE_URL = import.meta.env.VITE_API_URL + "/document";
+
+const DocViewer = ({
+  editorRef,
+  selectedSection,
+  previewSfdt,
+  isPreviewLoading,
+  showNavigationPane,
+  handleCreated,
+  handleContentChange,
+}) => {
+  return (
+    <>
+      <section className="flex min-w-0 flex-1 flex-col  gap-4 overflow-y-scroll">
+        <div className="grid min-h-0 h-300 flex-1 gap-4 ">
+          <div className="min-h-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            {selectedSection ? (
+              isPreviewLoading && !previewSfdt ? (
+                <div className="flex min-h-[420px] items-center justify-center px-6 text-center text-sm text-slate-500">
+                  Đang gọi backend để dựng preview section...
+                </div>
+              ) : previewSfdt ? (
+                <DocumentEditorContainerComponent
+                  ref={editorRef}
+                  height="100%"
+                  enableToolbar={false}
+                  created={handleCreated}
+                  showPropertiesPane={false}
+                  contentChange={handleContentChange}
+                  documentEditorSettings={
+                    {
+                      // showNavigationPane,
+                    }
+                  }
+                  serviceUrl={SERVICE_URL}
+                >
+                  {/* <Inject services={[Toolbar]} /> */}
+                </DocumentEditorContainerComponent>
+              ) : (
+                <div className="flex min-h-[420px] items-center justify-center px-6 text-center text-sm text-slate-500">
+                  Không thể dựng preview cho section này.
+                </div>
+              )
+            ) : (
+              <div className="flex min-h-[420px] items-center justify-center px-6 text-center text-sm text-slate-500">
+                Chọn một section để mở nội dung và chỉnh sửa.
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default DocViewer;
